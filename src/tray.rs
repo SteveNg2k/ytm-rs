@@ -161,7 +161,7 @@ impl Icon {
 /// "YT Music", with the song under it. Windows cuts a tooltip off at 127 characters
 /// (UTF-16 ones), so a long one ends in "…" there instead.
 fn tooltip(song: Option<&str>) -> String {
-    let Some(song) = song else { return "YT Music".to_owned() };
+    let Some(song) = song else { return "PeakMood".to_owned() };
     cut(&format!("YT Music\n{song}"), 127, |g| g.encode_utf16().count())
 }
 
@@ -221,7 +221,7 @@ fn build(png: image::RgbaImage) -> anyhow::Result<Icon> {
     #[allow(unused_mut)]
     let mut builder = TrayIconBuilder::new()
         .with_icon(tray_icon::Icon::from_rgba(png.into_raw(), w, h)?)
-        .with_tooltip("YT Music")
+        .with_tooltip("PeakMood")
         .with_menu(Box::new(menu))
         .with_menu_on_left_click(false);
     #[cfg(target_os = "linux")]

@@ -40,8 +40,9 @@ pub static ALL: &[Variant] = &[
     variant!("fluent", || "Fluent"),
 ];
 
-/// Where the website serves the icons' badges (`site/badge`).
-const BADGE_BASE: &str = "https://grapedjuice.github.io/ytm-rs/badge/";
+/// Where the icons' badges are served (`site/badge`): PeakMood's own fork, not the
+/// original publisher's website. Discord needs a public link, so they can't be local.
+const BADGE_BASE: &str = "https://raw.githubusercontent.com/SteveNg2k/ytm-rs/main/site/badge/";
 
 pub fn get(id: &str) -> &'static Variant {
     ALL.iter().find(|v| v.id == id).unwrap_or(&ALL[0])

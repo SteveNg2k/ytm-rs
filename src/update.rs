@@ -93,6 +93,10 @@ pub enum State {
     Failed(String),
 }
 
+/// PeakMood: updates from the original publisher are turned off. Nothing here calls
+/// GitHub for releases, notes or download counts; update by pulling and building.
+pub const DISABLED: bool = true;
+
 #[derive(Clone)]
 pub struct Updater {
     state: Arc<Mutex<State>>,
@@ -570,6 +574,9 @@ impl Updater {
     /// Release notes (Markdown) for `version`, fetched in the background the first time
     /// they're asked for; `None` until they arrive, or if the release has none.
     pub fn notes(&self, version: &str) -> Option<String> {
+        if DISABLED {
+            return None;
+        }
         let version = version.trim_start_matches('v').to_owned();
         {
             let mut notes = self.notes.lock().unwrap();
@@ -604,6 +611,9 @@ impl Updater {
     /// count added up (installers, plus the copies the updater fetched). Fetched in the
     /// background the first time it's asked for; `None` until it arrives.
     pub fn downloads(&self) -> Option<u64> {
+        if DISABLED {
+            return None;
+        }
         {
             let mut d = self.downloads.lock().unwrap();
             if let Some(n) = *d {
@@ -639,6 +649,9 @@ impl Updater {
 
     /// Check for a newer release and download it, in the background.
     pub fn check(&self) {
+        if DISABLED {
+            return self.set(State::Idle);
+        }
         if matches!(self.state(), State::Checking | State::Downloading { .. } | State::Ready { .. }) {
             return;
         }

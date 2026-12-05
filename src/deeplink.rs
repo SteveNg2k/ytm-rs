@@ -32,6 +32,9 @@ const RELAUNCH_FLAG: &str = "--relaunch";
 /// The room code in a launch argument, if it is a jam link:
 /// `ytm-rs://jam/CODE[/]` (any case) or the https share link with `?c=CODE`.
 pub fn parse(arg: &str) -> Option<String> {
+    if crate::jam::DISABLED && !cfg!(test) {
+        return None;
+    }
     let arg = arg.trim().trim_matches('"');
     let (scheme, rest) = arg.split_once("://")?;
     let rest = rest.split('#').next().unwrap_or("");
@@ -128,7 +131,7 @@ fn pipe_name() -> String {
         .chars()
         .map(|c| if c.is_ascii_alphanumeric() || c == '-' || c == '_' { c } else { '_' })
         .collect();
-    format!(r"\\.\pipe\ytm-rs-jam-{user}{}", profile_suffix())
+    format!(r"\\.\pipe\peakmood-{user}{}", profile_suffix())
 }
 
 /// Empty, or `-HASH` of a dev profile's `YTM_DATA_DIR`.
@@ -152,7 +155,7 @@ fn profile_suffix() -> String {
 fn runtime_dir(xdg: Option<std::ffi::OsString>, tmp: &std::path::Path, uid: u32) -> std::path::PathBuf {
     match xdg.map(std::path::PathBuf::from) {
         Some(dir) if dir.has_root() => dir,
-        _ => tmp.join(format!("ytm-rs-{uid}")),
+        _ => tmp.join(format!("peakmood-{uid}")),
     }
 }
 
@@ -211,7 +214,7 @@ mod unix {
 
     /// The socket and its lock file in `dir`.
     pub(super) fn paths(dir: &Path) -> (PathBuf, PathBuf) {
-        let name = format!("ytm-rs-jam{}", super::profile_suffix());
+        let name = format!("peakmood{}", super::profile_suffix());
         (dir.join(format!("{name}.sock")), dir.join(format!("{name}.lock")))
     }
 

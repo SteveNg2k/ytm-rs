@@ -22,6 +22,10 @@ use tokio_tungstenite::tungstenite::Message;
 
 use crate::model::Track;
 
+/// PeakMood: Listen together is turned off. No room is opened and nothing connects
+/// to the original publisher's relay.
+pub const DISABLED: bool = true;
+
 /// The relay. `YTM_JAM_SERVER` overrides it (e.g. `ws://127.0.0.1:8787` for `wrangler dev`).
 const SERVER: &str = "wss://ytm-rs-jam.grapedjuice.workers.dev";
 
@@ -368,6 +372,9 @@ impl Conn {
     }
 
     async fn run(mut self, mut out: mpsc::UnboundedReceiver<Out>) {
+        if DISABLED {
+            return;
+        }
         let mut retries = 0;
         loop {
             let started = Instant::now();

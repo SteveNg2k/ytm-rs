@@ -20,8 +20,8 @@ const CLIENT_ID: &str = "1521756469433991299";
 /// That application's name, unless the listener gives another.
 pub const APP_NAME: &str = "Youtube Music";
 
-/// ytm-rs's icon, from its website: the example song's artwork in Settings' preview.
-pub const ICON: &str = "https://grapedjuice.github.io/ytm-rs/icon-192.png";
+/// The app's icon, from PeakMood's own fork: the example song's artwork in Settings' preview.
+pub const ICON: &str = "https://raw.githubusercontent.com/SteveNg2k/ytm-rs/main/site/icon-192.png";
 
 const RETRY: Duration = Duration::from_secs(15);
 
